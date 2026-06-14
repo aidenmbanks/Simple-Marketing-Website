@@ -1,0 +1,6 @@
+# Smpl Mktg — robots.txt
+# Allow everything; point crawlers (and AI search engines, for GEO) at the sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://smplmktg.com/sitemap-index.xml

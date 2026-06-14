@@ -1,0 +1,175 @@
+---
+/**
+ * The single HTML shell for every page. Handles <head> SEO (titles, meta,
+ * Open Graph, Twitter, canonical, JSON-LD), Google Fonts, the Cal.com embed
+ * bootstrap, the optional analytics snippet, and the header/footer chrome.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, CAL, ANALYTICS } from '../config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Path-relative OG image (defaults to the site card). */
+  image?: string;
+  /** Set true on pages you don't want indexed. */
+  noindex?: boolean;
+}
+const {
+  title,
+  description = SITE.description,
+  image = '/og-default.svg',
+  noindex = false,
+} = Astro.props;
+
+// Full <title>; the home page uses the tagline rather than "Home | ...".
+const pageTitle =
+  title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} | ${SITE.name}`;
+
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+
+// Organization structured data — models the good SEO we sell.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  alternateName: SITE.legalName,
+  description: SITE.description,
+  url: SITE.url,
+  slogan: SITE.tagline,
+  areaServed: 'Local retail shops and restaurants',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#b5512c" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts: Fraunces (display) + Figtree (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/* ----------------------------------------------------------------
+        Cal.com embed bootstrap. Loaded once for the whole site; powers
+        both the popup buttons (data-cal-link) and the inline embed on
+        Contact. Replace the booking link in src/config.ts, not here.
+        ---------------------------------------------------------------- */}
+    <script is:inline define:vars={{ calLink: CAL.link }}>
+      (function (C, A, L) {
+        let p = function (a, ar) {
+          a.q.push(ar);
+        };
+        let d = C.document;
+        C.Cal =
+          C.Cal ||
+          function () {
+            let cal = C.Cal;
+            let ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              d.head.appendChild(d.createElement('script')).src = A;
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () {
+                p(api, arguments);
+              };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === 'string') {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ['initNamespace', namespace]);
+              } else p(cal, ar);
+              return;
+            }
+            p(cal, ar);
+          };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+      Cal('init', { origin: 'https://cal.com' });
+      // Brand the popup to match the site.
+      Cal('ui', {
+        theme: 'light',
+        cssVarsPerTheme: { light: { 'cal-brand': '#b5512c' } },
+        hideEventTypeDetails: false,
+      });
+    </script>
+
+    {/* ----------------------------------------------------------------
+        Analytics slot. Nothing loads unless you set a value in
+        src/config.ts (ANALYTICS). No account is hardcoded.
+        ---------------------------------------------------------------- */}
+    {
+      ANALYTICS.plausibleDomain && (
+        <script
+          is:inline
+          defer
+          data-domain={ANALYTICS.plausibleDomain}
+          src="https://plausible.io/js/script.js"
+        />
+      )
+    }
+    {
+      ANALYTICS.gaMeasurementId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.gaMeasurementId}`}
+          />
+          <script is:inline define:vars={{ id: ANALYTICS.gaMeasurementId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', id);
+          </script>
+        </>
+      )
+    }
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

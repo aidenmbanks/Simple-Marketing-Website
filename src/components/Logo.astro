@@ -1,0 +1,36 @@
+---
+/**
+ * Text + SVG wordmark for "Smpl Mktg".
+ * The mark is a small sprout in a rounded clay tile — a friendly nod to
+ * "growth, made simple". No external assets; scales crisply anywhere.
+ *
+ * Props:
+ *   variant: 'full' (mark + wordmark) | 'mark' (just the tile)
+ *   class:   wrapper classes (controls overall size via text size)
+ */
+interface Props {
+  variant?: 'full' | 'mark';
+  class?: string;
+}
+const { variant = 'full', class: className = '' } = Astro.props;
+import { SITE } from '../config';
+---
+
+<span class={`inline-flex items-center gap-2.5 ${className}`}>
+  <span class="inline-grid place-items-center rounded-xl bg-clay text-white shadow-sm" style="width:2.1em;height:2.1em;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.25em;height:1.25em;" aria-hidden="true">
+      <path d="M12 21V11" />
+      <path d="M12 11C12 7.5 9.3 5.5 5 5.5c0 3.5 2.7 5.5 7 5.5Z" />
+      <path d="M12 12.5c0-2.8 1.9-4.5 5.5-4.5 0 2.8-1.9 4.5-5.5 4.5Z" />
+    </svg>
+  </span>
+  {
+    variant === 'full' && (
+      <span class="font-display font-semibold tracking-tight leading-none" style="font-size:1.25em;">
+        <span class="text-ink">Smpl</span>
+        <span class="text-clay"> Mktg</span>
+      </span>
+    )
+  }
+  {variant === 'mark' && <span class="sr-only">{SITE.name}</span>}
+</span>

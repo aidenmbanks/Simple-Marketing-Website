@@ -1,0 +1,32 @@
+---
+/**
+ * Inline Cal.com scheduler, embedded directly in the page (used on Contact).
+ * Relies on the Cal bootstrap loaded in BaseLayout, then asks Cal to render
+ * into our container. Booking link comes from src/config.ts.
+ */
+import { CAL } from '../config';
+---
+
+<div
+  id="cal-inline"
+  class="min-h-[600px] w-full overflow-hidden rounded-2xl border border-line bg-card"
+  data-cal-link={CAL.link}
+>
+  <noscript>
+    <div class="p-8 text-center text-muted">
+      <p>
+        Scheduling needs JavaScript. You can also book directly at
+        <a class="text-clay underline" href={`https://cal.com/${CAL.link}`}>cal.com/{CAL.link}</a>.
+      </p>
+    </div>
+  </noscript>
+</div>
+
+<script is:inline define:vars={{ calLink: CAL.link }}>
+  // Render the inline calendar once Cal is ready (script is queued in <head>).
+  Cal('inline', {
+    elementOrSelector: '#cal-inline',
+    calLink: calLink,
+    layout: 'month_view',
+  });
+</script>

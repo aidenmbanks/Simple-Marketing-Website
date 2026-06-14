@@ -1,0 +1,70 @@
+---
+/**
+ * Simple contact form (name, business name, email, optional message).
+ *
+ * Delivery is controlled by FORM in src/config.ts:
+ *   - "netlify"  → Netlify Forms. Needs data-netlify + a hidden form-name
+ *                  field + a honeypot. Submissions show in the Netlify
+ *                  dashboard under Forms → "contact".
+ *   - "formspree"→ posts to your Formspree endpoint instead.
+ *
+ * No JavaScript required: it's a plain HTML form that posts on submit.
+ */
+import { FORM } from '../config';
+
+const isNetlify = FORM.provider === 'netlify';
+const action = isNetlify ? '/thank-you/' : FORM.formspreeEndpoint || '#';
+const fieldClass =
+  'mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-ink placeholder:text-muted/70 focus:border-clay focus:bg-card transition-colors';
+---
+
+<form
+  name={FORM.netlifyFormName}
+  method="POST"
+  action={action}
+  class="space-y-5"
+  {...isNetlify
+    ? { 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' }
+    : {}}
+>
+  {/* Netlify needs these to route the submission. */}
+  {isNetlify && <input type="hidden" name="form-name" value={FORM.netlifyFormName} />}
+  {
+    isNetlify && (
+      <p class="hidden" aria-hidden="true">
+        <label>
+          Don’t fill this out if you’re human: <input name="bot-field" />
+        </label>
+      </p>
+    )
+  }
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-name" class="font-medium text-ink">Your name</label>
+      <input id="cf-name" name="name" type="text" required autocomplete="name" class={fieldClass} placeholder="Jordan Rivera" />
+    </div>
+    <div>
+      <label for="cf-business" class="font-medium text-ink">Business name</label>
+      <input id="cf-business" name="business" type="text" required autocomplete="organization" class={fieldClass} placeholder="Rivera’s Taqueria" />
+    </div>
+  </div>
+
+  <div>
+    <label for="cf-email" class="font-medium text-ink">Email</label>
+    <input id="cf-email" name="email" type="email" required autocomplete="email" class={fieldClass} placeholder="you@yourbusiness.com" />
+  </div>
+
+  <div>
+    <label for="cf-message" class="font-medium text-ink">
+      Message <span class="text-muted font-normal">(optional)</span>
+    </label>
+    <textarea id="cf-message" name="message" rows="4" class={fieldClass} placeholder="Tell us a little about your business and what you’re hoping to improve."></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
+
+  <p class="text-sm text-muted">
+    Prefer to talk it through? Book a free consultation above — it’s the fastest way to get a custom quote.
+  </p>
+</form>

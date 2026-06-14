@@ -1,0 +1,83 @@
+---
+/**
+ * Site footer: wordmark + short blurb, nav, social links, and copyright.
+ * Social icons hide automatically when their URL is left blank in config.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, NAV, SOCIAL, CONTACT } from '../config';
+
+const year = new Date().getFullYear();
+const socials = [
+  { key: 'instagram', label: 'Instagram', href: SOCIAL.instagram },
+  { key: 'facebook', label: 'Facebook', href: SOCIAL.facebook },
+  { key: 'linkedin', label: 'LinkedIn', href: SOCIAL.linkedin },
+].filter((s) => s.href);
+---
+
+<footer class="mt-24 border-t border-line bg-card">
+  <div class="container-page py-14">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <a href="/" class="text-xl" aria-label="Smpl Mktg — home">
+          <Logo />
+        </a>
+        <p class="mt-4 max-w-xs text-muted">
+          The all-in-one marketing partner for local shops and restaurants.
+          {SITE.tagline}
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-muted">Explore</h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            NAV.map((item) => (
+              <li>
+                <a href={item.href} class="text-ink hover:text-clay transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-muted">Get in touch</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a href={`mailto:${CONTACT.email}`} class="text-ink hover:text-clay transition-colors">
+              {CONTACT.email}
+            </a>
+          </li>
+        </ul>
+        {
+          socials.length > 0 && (
+            <div class="mt-5 flex gap-3">
+              {socials.map((s) => (
+                <a
+                  href={s.href}
+                  class="inline-grid place-items-center w-10 h-10 rounded-full border border-line text-ink hover:text-clay hover:border-clay transition-colors"
+                  aria-label={s.label}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <Icon name={s.key} class="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-sm text-muted">
+      <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+      <p>
+        <!-- Placeholder social links above are clearly marked in src/config.ts -->
+        Made for small businesses, by people who like them.
+      </p>
+    </div>
+  </div>
+</footer>
