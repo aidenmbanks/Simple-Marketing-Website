@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookButton from '../components/BookButton.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config';
+import { ALL_SERVICES } from '../data/services';
+
+// "Who we help" cards.
+const audience = [
+  {
+    icon: 'chat',
+    title: 'You’re busy running the place',
+    text: 'You didn’t open a restaurant or shop to become a marketer. We take it off your plate entirely.',
+  },
+  {
+    icon: 'spark',
+    title: 'You’re doing the basics, at most',
+    text: 'Maybe an Instagram you post to when you remember. We turn that into a steady, real presence.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Agencies feel out of reach',
+    text: 'Traditional agencies are pricey and full of jargon. We’re the affordable, plain-spoken alternative.',
+  },
+];
+
+// "Why Smpl Mktg" differentiators.
+const why = [
+  {
+    icon: 'handshake',
+    title: 'All-in-one',
+    text: 'One partner for everything — ads, social, email, your website, the lot. No juggling five vendors who don’t talk to each other.',
+  },
+  {
+    icon: 'sprout',
+    title: 'Simple & easy',
+    text: 'Nothing for you to learn or manage. No dashboards, no jargon. You tell us about your business; we handle the rest.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Affordable',
+    text: 'Real marketing at a price a local shop can actually justify — meaningfully less than a traditional agency.',
+  },
+];
+
+// Clearly-marked PLACEHOLDER testimonials (swap for real ones later).
+const testimonials = [
+  {
+    quote:
+      'PLACEHOLDER — add a real quote here. Something like: “They took our marketing off our hands and our weekends got quieter and our tables got busier.”',
+    name: 'Customer Name',
+    business: 'Business Name, City',
+  },
+  {
+    quote:
+      'PLACEHOLDER — add a real quote here. Something like: “Finally, marketing I don’t have to think about. The monthly recap is the only report I actually read.”',
+    name: 'Customer Name',
+    business: 'Business Name, City',
+  },
+  {
+    quote:
+      'PLACEHOLDER — add a real quote here. Something like: “It costs less than the one hire I was dreading, and it does more.”',
+    name: 'Customer Name',
+    business: 'Business Name, City',
+  },
+];
+---
+
+<BaseLayout title={SITE.name}>
+  <!-- ============================ HERO ============================ -->
+  <section class="relative overflow-hidden">
+    <!-- Soft decorative shapes -->
+    <div class="pointer-events-none absolute -top-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-peach blur-3xl opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute top-40 -left-32 w-96 h-96 rounded-full bg-sage-tint blur-3xl opacity-60" aria-hidden="true"></div>
+
+    <div class="container-page relative pt-16 pb-12 sm:pt-24 sm:pb-16">
+      <div class="max-w-3xl">
+        <span class="eyebrow">For local shops &amp; restaurants</span>
+        <h1 class="mt-4 text-4xl sm:text-6xl leading-[1.05]">
+          Marketing made simple — <span class="text-clay">and affordable.</span>
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-muted max-w-2xl">
+          Smpl Mktg is the all-in-one marketing partner for small businesses.
+          We take you from “barely posting on Instagram” to a full marketing
+          operation — without the cost, the jargon, or anything new for you to
+          learn.
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row gap-3">
+          <BookButton class="text-lg px-7 py-4" />
+          <a href="/services/" class="btn-secondary text-lg px-7 py-4">See what we do</a>
+        </div>
+        <p class="mt-5 text-sm text-muted flex items-center gap-2">
+          <Icon name="check" class="w-4 h-4 text-sage" />
+          Free consultation. No pressure, no obligation, no jargon.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WHO WE HELP ========================= -->
+  <section class="container-page py-16">
+    <div class="max-w-2xl">
+      <span class="eyebrow">Who we help</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl">If marketing feels like one more thing, you’re exactly who we built this for.</h2>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        audience.map((a) => (
+          <div class="rounded-2xl border border-line bg-card p-6">
+            <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-sage-tint text-sage">
+              <Icon name={a.icon} class="w-6 h-6" />
+            </span>
+            <h3 class="mt-4 text-xl">{a.title}</h3>
+            <p class="mt-2 text-muted">{a.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ====================== SERVICES OVERVIEW ==================== -->
+  <section class="container-page py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="eyebrow">All-in-one</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl">Everything your business needs, under one roof.</h2>
+        <p class="mt-4 text-lg text-muted">
+          Pick a piece or hand us the whole thing. Either way, it’s one team,
+          one plan, one simple monthly relationship.
+        </p>
+      </div>
+      <a href="/services/" class="btn-secondary">All services</a>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {ALL_SERVICES.map((service) => <ServiceCard service={service} href={`/services/#${service.slug}`} />)}
+    </div>
+  </section>
+
+  <!-- ========================= THE 3 STEPS ====================== -->
+  <section class="bg-card border-y border-line">
+    <div class="container-page py-20">
+      <div class="max-w-2xl">
+        <span class="eyebrow">How it works</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl">From the basics to a full omnichannel campaign — in three simple steps.</h2>
+      </div>
+
+      <ol class="mt-12 grid gap-8 md:grid-cols-3">
+        <li class="relative">
+          <div class="text-5xl font-display font-semibold text-clay/30">1</div>
+          <h3 class="mt-2 text-2xl">A free, friendly chat</h3>
+          <p class="mt-2 text-muted">
+            We learn your business, your goals, and your budget. You get honest
+            advice and a clear, custom plan — no charge, no obligation.
+          </p>
+        </li>
+        <li class="relative">
+          <div class="text-5xl font-display font-semibold text-clay/30">2</div>
+          <h3 class="mt-2 text-2xl">We set up the essentials</h3>
+          <p class="mt-2 text-muted">
+            We get the foundations right first — your website, your Google
+            presence, your social profiles — so everything that follows works
+            harder.
+          </p>
+        </li>
+        <li class="relative">
+          <div class="text-5xl font-display font-semibold text-clay/30">3</div>
+          <h3 class="mt-2 text-2xl">We grow it, together</h3>
+          <p class="mt-2 text-muted">
+            Ads, content, email and more — added at your pace. You get a short
+            plain-English recap each month. We do the work; you watch it add up.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= WHY SMPL MKTG ====================== -->
+  <section class="container-page py-20">
+    <div class="max-w-2xl">
+      <span class="eyebrow">Why Smpl Mktg</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl">Three promises we build everything around.</h2>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        why.map((w) => (
+          <div class="rounded-2xl border border-line bg-card p-7">
+            <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-peach text-clay">
+              <Icon name={w.icon} class="w-6 h-6" />
+            </span>
+            <h3 class="mt-4 text-2xl">{w.title}</h3>
+            <p class="mt-2 text-muted">{w.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ========================= TESTIMONIALS ===================== -->
+  <section class="container-page py-16">
+    <div class="max-w-2xl">
+      <span class="eyebrow">Kind words</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl">What owners say.</h2>
+      <p class="mt-3 text-muted">
+        <em>These are placeholders</em> — real quotes from real businesses will
+        go here.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        testimonials.map((t) => (
+          <figure class="rounded-2xl border border-line bg-card p-7 flex flex-col">
+            <div class="text-clay text-3xl font-display leading-none" aria-hidden="true">“</div>
+            <blockquote class="mt-2 text-ink flex-1">{t.quote}</blockquote>
+            <figcaption class="mt-5 pt-4 border-t border-line">
+              <span class="font-semibold text-ink">{t.name}</span>
+              <span class="block text-sm text-muted">{t.business}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ========================= CLOSING CTA ====================== -->
+  <CtaBand />
+</BaseLayout>

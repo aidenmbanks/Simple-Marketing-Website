@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'About';
+const description =
+  'Smpl Mktg exists to make real marketing accessible and affordable to small businesses — all-in-one, simple, and genuinely on your side.';
+
+const values = [
+  {
+    icon: 'handshake',
+    title: 'All-in-one, for real',
+    text: 'One team handles your whole marketing picture — so the pieces fit together and you’re never managing a pile of vendors.',
+  },
+  {
+    icon: 'sprout',
+    title: 'Simple on purpose',
+    text: 'We translate marketing into plain English and quietly do the work. No dashboards to learn, no homework, no jargon.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Honestly affordable',
+    text: 'Fair, transparent pricing built for a local budget. We’ll tell you when something isn’t worth spending on.',
+  },
+];
+
+const loveToWork = [
+  'Restaurants, cafés and bars',
+  'Retail and boutique shops',
+  'Bakeries, butchers and specialty food',
+  'Salons, studios and local services',
+  'Family-owned and first-generation businesses',
+  'Anyone great at their craft, unsure about marketing',
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Mission -->
+  <section class="container-page pt-16 pb-12">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Our mission</span>
+      <h1 class="mt-4 text-4xl sm:text-5xl">
+        Real marketing, made for real small businesses.
+      </h1>
+      <p class="mt-6 text-lg text-muted">
+        Good marketing has always been something big companies could afford and
+        small ones couldn’t — too expensive, too complicated, too much jargon.
+        We started Smpl Mktg to change that. Our whole job is to make the kind
+        of marketing that actually grows a business simple enough, and
+        affordable enough, for the shop on the corner and the restaurant down
+        the street.
+      </p>
+      <p class="mt-4 text-lg text-muted">
+        You’re great at what you do. You shouldn’t have to become a marketer too
+        — or pour your evenings into it. That’s our part. You keep doing the
+        thing you love; we’ll make sure more people find it.
+      </p>
+    </div>
+  </section>
+
+  <!-- What all-in-one + simple + affordable means in practice -->
+  <section class="bg-card border-y border-line">
+    <div class="container-page py-16">
+      <div class="max-w-2xl">
+        <span class="eyebrow">What we mean by it</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl">All-in-one, simple, and affordable — in practice.</h2>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          values.map((v) => (
+            <div class="rounded-2xl border border-line bg-paper p-7">
+              <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-peach text-clay">
+                <Icon name={v.icon} class="w-6 h-6" />
+              </span>
+              <h3 class="mt-4 text-2xl">{v.title}</h3>
+              <p class="mt-2 text-muted">{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we love working with -->
+  <section class="container-page py-16">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <span class="eyebrow">Who we love working with</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl">If you pour yourself into your business, we’re in.</h2>
+        <p class="mt-4 text-muted">
+          We work best with local owners who care deeply about their craft and
+          their customers — and who’d rather spend their time on that than on
+          ad managers and analytics. If that’s you, we’d love to talk.
+        </p>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-3">
+        {
+          loveToWork.map((item) => (
+            <li class="flex items-start gap-3 rounded-xl border border-line bg-card p-4">
+              <Icon name="check" class="w-5 h-5 text-sage mt-0.5 shrink-0" />
+              <span class="text-ink">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Let’s make your marketing simple."
+    subheading="Tell us about your business over a free consultation. Worst case, you walk away with a few honest ideas you can use right now."
+  />
+</BaseLayout>
