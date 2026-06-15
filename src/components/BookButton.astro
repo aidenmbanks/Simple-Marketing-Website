@@ -1,0 +1,37 @@
+---
+/**
+ * "Book a free consultation" button. Opens the Cal.com scheduler in a popup.
+ *
+ * How it works: the Cal embed script (loaded once in BaseLayout) auto-wires
+ * any element carrying `data-cal-link`. So this stays pure HTML — no per-button
+ * JavaScript — which keeps the site fast and works even mid-hydration.
+ *
+ * Props:
+ *   variant: 'primary' (default) | 'secondary'
+ *   label:   override the button text (defaults to CAL.cta)
+ *   class:   extra classes
+ *   id:      optional id (e.g. for analytics)
+ */
+import { CAL } from '../config';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  label?: string;
+  class?: string;
+  id?: string;
+}
+const { variant = 'primary', label = CAL.cta, class: className = '', id } =
+  Astro.props;
+
+const base = variant === 'primary' ? 'btn-primary' : 'btn-secondary';
+---
+
+<button
+  type="button"
+  id={id}
+  class={`${base} ${className}`}
+  data-cal-link={CAL.link}
+  data-cal-config='{"layout":"month_view"}'
+>
+  {label}
+</button>

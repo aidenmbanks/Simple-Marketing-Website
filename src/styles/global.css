@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Smpl Mktg — global styles & brand tokens
+   --------------------------------------------------------------------------
+   Brand direction: boutique, warm, human, uncluttered. A small business that
+   helps other small businesses. The palette is built on warm "paper" and a
+   friendly terracotta "clay", with a calm sage green as the secondary accent.
+   Fonts pair Fraunces (a soft, characterful serif for headings) with Figtree
+   (a warm, rounded sans for body) — both free via Google Fonts.
+
+   Tailwind v4 reads the @theme block below to generate utilities, so e.g.
+   --color-clay  ->  bg-clay / text-clay / border-clay
+   --font-display ->  font-display
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+@theme {
+  /* ---- Color: surfaces ---- */
+  --color-paper: #fbf8f3; /* page background — warm off-white */
+  --color-card: #ffffff; /* raised cards */
+  --color-line: #ece3d8; /* hairline borders */
+
+  /* ---- Color: text ---- */
+  --color-ink: #2a2622; /* primary text — warm near-black */
+  --color-muted: #6f665d; /* secondary text (AA on paper) */
+
+  /* ---- Color: brand ---- */
+  --color-clay: #b5512c; /* primary — terracotta (AA white text) */
+  --color-clay-dark: #93401f; /* hover / pressed */
+  --color-peach: #f4e3d6; /* clay tint — soft fills */
+
+  --color-sage: #3c7a6f; /* secondary — calm green */
+  --color-sage-dark: #2f6058;
+  --color-sage-tint: #e4eeea; /* sage fill */
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Rhythm ---- */
+  --radius-xl2: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Base element styling
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--color-sage);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect users who skip to content. */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 0.5rem 0;
+  }
+  .skip-link:focus {
+    left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small set of reusable component classes (kept minimal; utilities do the
+   rest in markup).
+   -------------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* Primary button — terracotta, the main "book a call" action. */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--color-clay);
+    color: #fff;
+    font-weight: 600;
+    padding: 0.8rem 1.4rem;
+    border-radius: 9999px;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-clay-dark);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  /* Secondary button — quiet outline. */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-weight: 600;
+    padding: 0.8rem 1.4rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-line);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-clay);
+    background-color: var(--color-peach);
+  }
+
+  /* Soft dot texture — a calm paper feel behind feature areas. */
+  .dot-grid {
+    background-image: radial-gradient(var(--color-line) 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+  }
+
+  /* Eyebrow label above headings. */
+  .eyebrow {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-clay);
+  }
+}

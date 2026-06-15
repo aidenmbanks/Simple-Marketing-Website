@@ -1,0 +1,40 @@
+---
+/**
+ * Closing call-to-action band. Drops onto the bottom of any page.
+ * Props let each page set its own headline while keeping one consistent look.
+ */
+import BookButton from './BookButton.astro';
+import { CONTACT } from '../config';
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+const {
+  heading = 'Ready to make marketing simple?',
+  subheading = 'Book a free, no-pressure consultation. We’ll talk through your business and show you exactly where we’d start — no jargon, no obligation.',
+} = Astro.props;
+---
+
+<section class="container-page my-24">
+  <div class="relative overflow-hidden rounded-3xl bg-ink px-6 py-14 sm:px-14 sm:py-16 text-center">
+    <!-- Subtle dot texture + a single warm edge accent, purely decorative -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.12]"
+      style="background-image:radial-gradient(#ffffff 1.4px,transparent 1.4px);background-size:20px 20px;"
+      aria-hidden="true"
+    ></div>
+    <div class="pointer-events-none absolute -bottom-16 -right-10 w-56 h-56 rounded-full bg-clay/20 blur-2xl" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl text-white">{heading}</h2>
+      <p class="mt-4 text-lg text-white/80">{subheading}</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+        <BookButton />
+        <a href={`mailto:${CONTACT.email}`} class="btn-secondary !text-white !border-white/30 hover:!bg-white/10 hover:!border-white">
+          Email us instead
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

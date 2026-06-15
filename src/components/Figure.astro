@@ -1,0 +1,55 @@
+---
+/**
+ * Image slot with a graceful placeholder.
+ *
+ * - Pass `src` (e.g. a photo in /public/photos/shop.jpg) and it renders that
+ *   image. Until then it shows a tasteful, clearly-marked placeholder so the
+ *   layout is final and dropping in real photos is a one-line change.
+ * - `ratio` controls the aspect box (e.g. "4/3", "1/1", "3/4").
+ * - `hint` is the little caption shown inside the placeholder (what photo to
+ *   put here). `caption` is an optional visible caption under the image.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  ratio?: string;
+  hint?: string;
+  caption?: string;
+  class?: string;
+  tone?: 'peach' | 'sage';
+}
+const {
+  src,
+  alt = '',
+  ratio = '4/3',
+  hint = 'Add a photo here',
+  caption,
+  class: className = '',
+  tone = 'sage',
+} = Astro.props;
+
+const toneClass =
+  tone === 'peach' ? 'bg-peach text-clay' : 'bg-sage-tint text-sage';
+---
+
+<figure class={className}>
+  <div
+    class="relative overflow-hidden rounded-2xl border border-line"
+    style={`aspect-ratio:${ratio};`}
+  >
+    {
+      src ? (
+        <img src={src} alt={alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+      ) : (
+        <div class={`flex h-full w-full flex-col items-center justify-center gap-2 ${toneClass}`}>
+          <Icon name="camera" class="w-9 h-9 opacity-80" />
+          <span class="px-4 text-center text-sm font-medium opacity-90">{hint}</span>
+          <span class="text-[0.7rem] uppercase tracking-wider opacity-60">Placeholder</span>
+        </div>
+      )
+    }
+  </div>
+  {caption && <figcaption class="mt-2 text-sm text-muted">{caption}</figcaption>}
+</figure>

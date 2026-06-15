@@ -1,0 +1,28 @@
+---
+/**
+ * A loose, hand-drawn underline stroke to sit under an emphasized word.
+ * Wrap a word like: <span class="relative">word<Underline /></span>
+ * Decorative only.
+ */
+interface Props {
+  class?: string;
+  color?: string;
+}
+const { class: className = '', color = '#B5512C' } = Astro.props;
+---
+
+<svg
+  class={`pointer-events-none absolute left-0 -bottom-2 w-full ${className}`}
+  viewBox="0 0 200 16"
+  fill="none"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path
+    d="M3 9.5C40 4 78 4 116 7c24 2 50 4 81 1"
+    stroke={color}
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+</svg>

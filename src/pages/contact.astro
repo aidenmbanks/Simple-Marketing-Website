@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalInline from '../components/CalInline.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, CAL } from '../config';
+
+const title = 'Contact';
+const description =
+  'Book a free consultation with Smpl Mktg, or send us a message. We’ll get back to you quickly — no pressure, no jargon.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="container-page pt-16 pb-10">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Contact</span>
+      <h1 class="mt-4 text-4xl sm:text-5xl">Let’s talk about your business.</h1>
+      <p class="mt-5 text-lg text-muted">
+        The best place to start is a free consultation — pick a time below and
+        we’ll take it from there. Prefer to write first? Use the form and we’ll
+        reply soon.
+      </p>
+    </div>
+  </section>
+
+  <!-- Primary action: book a time -->
+  <section class="container-page pb-8">
+    <h2 class="text-2xl sm:text-3xl">Book a free consultation</h2>
+    <p class="mt-2 text-muted">Choose a slot that suits you. It takes a minute.</p>
+    <div class="mt-6">
+      <CalInline />
+    </div>
+  </section>
+
+  <!-- Secondary: form + contact info -->
+  <section class="container-page py-12">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="rounded-2xl border border-line bg-card p-7 sm:p-9">
+        <h2 class="text-2xl sm:text-3xl">Send us a message</h2>
+        <p class="mt-2 text-muted">Tell us a bit about your business and we’ll be in touch.</p>
+        <div class="mt-7">
+          <ContactForm />
+        </div>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-2xl border border-line bg-card p-7">
+          <h3 class="text-xl">Other ways to reach us</h3>
+          <ul class="mt-4 space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-peach text-clay shrink-0">
+                <Icon name="mail" class="w-5 h-5" />
+              </span>
+              <span>
+                <span class="block text-sm text-muted">Email</span>
+                <a href={`mailto:${CONTACT.email}`} class="font-medium text-ink hover:text-clay">{CONTACT.email}</a>
+                <span class="block text-xs text-muted mt-1">(placeholder — update in src/config.ts)</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="inline-grid place-items-center w-10 h-10 rounded-xl bg-sage-tint text-sage shrink-0">
+                <Icon name="chat" class="w-5 h-5" />
+              </span>
+              <span>
+                <span class="block text-sm text-muted">Scheduling</span>
+                <a href={`https://cal.com/${CAL.link}`} class="font-medium text-ink hover:text-clay">cal.com/{CAL.link}</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-sage-tint p-7">
+          <h3 class="text-xl">What happens next?</h3>
+          <ol class="mt-4 space-y-3 text-ink/80">
+            <li class="flex gap-3"><span class="font-display font-semibold text-sage-dark">1.</span> We have a relaxed, no-pressure chat.</li>
+            <li class="flex gap-3"><span class="font-display font-semibold text-sage-dark">2.</span> We share a simple, custom plan and quote.</li>
+            <li class="flex gap-3"><span class="font-display font-semibold text-sage-dark">3.</span> If it’s a fit, we get started. If not, no hard feelings.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

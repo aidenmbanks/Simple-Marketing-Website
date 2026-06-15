@@ -1,0 +1,37 @@
+---
+/**
+ * A single service, shown as a card. Used on the Home services grid (compact,
+ * links to /services) and reusable elsewhere.
+ */
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+
+interface Props {
+  service: Service;
+  /** When set, the whole card links here (e.g. "/services/#seo"). */
+  href?: string;
+}
+const { service, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class={`group block rounded-2xl border border-line bg-card p-6 transition-all ${
+    href ? 'hover:border-clay hover:shadow-md hover:-translate-y-0.5' : ''
+  }`}
+>
+  <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-peach text-clay">
+    <Icon name={service.icon} class="w-6 h-6" />
+  </span>
+  <h3 class="mt-4 text-xl">{service.title}</h3>
+  <p class="mt-2 text-muted">{service.blurb}</p>
+  {
+    href && (
+      <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-clay">
+        Learn more
+        <Icon name="arrowRight" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    )
+  }
+</Tag>

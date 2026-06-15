@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookButton from '../components/BookButton.astro';
+import Icon from '../components/Icon.astro';
+
+// Netlify Forms redirects here after a successful submission. Not indexed.
+---
+
+<BaseLayout title="Thank you" noindex={true}>
+  <section class="container-page py-28 text-center">
+    <span class="inline-grid place-items-center w-16 h-16 rounded-2xl bg-sage-tint text-sage mx-auto">
+      <Icon name="check" class="w-8 h-8" />
+    </span>
+    <h1 class="mt-6 text-4xl sm:text-5xl">Thanks — message received.</h1>
+    <p class="mt-5 text-lg text-muted max-w-xl mx-auto">
+      We’ll get back to you soon. Want to skip the wait? Grab a time for your
+      free consultation right now.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+      <BookButton />
+      <a href="/" class="btn-secondary">Back to home</a>
+    </div>
+  </section>
+</BaseLayout>
