@@ -139,6 +139,25 @@ No account is hardcoded; the snippet is wired in `src/layouts/BaseLayout.astro`.
 
 ---
 
+## Images & illustrations
+
+The site ships with **no copyrighted stock**. Visuals are either custom SVG
+(the storefront illustration, logo mark, icons, hand-drawn underline) or
+**clearly-marked photo placeholders** so the layout is final before you have
+real photos.
+
+Placeholders use the `Figure` component (`src/components/Figure.astro`). To drop
+in a real photo:
+
+1. Add the image to `public/photos/` (e.g. `public/photos/cafe.jpg`).
+2. Give that `Figure` a `src` and `alt`, e.g.
+   `<Figure src="/photos/cafe.jpg" alt="The counter at Rivera’s café" ratio="5/4" />`.
+
+The placeholder disappears automatically once `src` is set. Photo slots live on
+the **Home** page (gallery strip + “who we help”) and the **About** page (your
+team photo). Use your own photos or royalty-free images (e.g. Unsplash/Pexels
+licences) — just download and self-host them, don’t hotlink.
+
 ## SEO
 
 - Per-page `<title>` and meta description, Open Graph + Twitter cards, and a
@@ -204,5 +223,6 @@ added for you.
 - [ ] **Form notifications** — Netlify dashboard (or a Formspree endpoint)
 - [ ] **Analytics** (optional) — `ANALYTICS.*` in `src/config.ts`
 - [ ] **Testimonials** — replace the placeholders in `src/pages/index.astro`
+- [ ] **Photos** — add real images to the `Figure` slots (see _Images_ above)
 - [ ] **OG image** (optional) — swap the SVG placeholder for a 1200×630 PNG
 - [ ] **DNS** — point `smplmktg.com` at your host

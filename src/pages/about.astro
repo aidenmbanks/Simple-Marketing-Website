@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import Figure from '../components/Figure.astro';
 
 const title = 'About';
 const description =
@@ -38,24 +39,31 @@ const loveToWork = [
 <BaseLayout title={title} description={description}>
   <!-- Mission -->
   <section class="container-page pt-16 pb-12">
-    <div class="max-w-3xl">
-      <span class="eyebrow">Our mission</span>
-      <h1 class="mt-4 text-4xl sm:text-5xl">
-        Real marketing, made for real small businesses.
-      </h1>
-      <p class="mt-6 text-lg text-muted">
-        Good marketing has always been something big companies could afford and
-        small ones couldn’t — too expensive, too complicated, too much jargon.
-        We started Smpl Mktg to change that. Our whole job is to make the kind
-        of marketing that actually grows a business simple enough, and
-        affordable enough, for the shop on the corner and the restaurant down
-        the street.
-      </p>
-      <p class="mt-4 text-lg text-muted">
-        You’re great at what you do. You shouldn’t have to become a marketer too
-        — or pour your evenings into it. That’s our part. You keep doing the
-        thing you love; we’ll make sure more people find it.
-      </p>
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div>
+        <span class="eyebrow">Our mission</span>
+        <h1 class="mt-4 text-4xl sm:text-5xl">
+          Real marketing, made for real small businesses.
+        </h1>
+        <p class="mt-6 text-lg text-muted">
+          For a long time, good marketing was something only big companies could
+          afford. It was too expensive, too complicated, and buried in jargon.
+          We started Smpl Mktg to change that. Our whole job is to make the kind
+          of marketing that actually grows a business simple enough, and cheap
+          enough, for the shop on the corner and the restaurant down the street.
+        </p>
+        <p class="mt-4 text-lg text-muted">
+          You’re great at what you do. You shouldn’t have to become a marketer
+          on top of it, or give up your evenings to it. That part is ours. You
+          keep doing the thing you love, and we’ll make sure more people find it.
+        </p>
+      </div>
+      <Figure
+        ratio="4/5"
+        tone="peach"
+        hint="A friendly photo of you or your team"
+        caption="Put a real face to the name here — owners trust people, not logos."
+      />
     </div>
   </section>
 

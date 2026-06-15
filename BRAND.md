@@ -50,9 +50,12 @@ simple*. No custom illustration or external asset; it's pure SVG and scales
 anywhere. See `src/components/Logo.astro` and `public/favicon.svg`.
 
 ## Imagery & illustration
-No hotlinked stock. We use simple, on-brand SVG: line icons (`Icon.astro`),
-soft blurred brand-colour “glow” shapes for depth, and tinted icon chips.
-Where photography would eventually go, use clearly-marked placeholders. The
+No hotlinked stock. We use simple, on-brand SVG: line icons (`Icon.astro`), a
+custom hand-built storefront illustration on the home hero
+(`components/illustrations/Storefront.astro`), a loose hand-drawn underline
+accent (`Underline.astro`), and a soft dot texture (`.dot-grid`) instead of
+heavy gradient blobs. Photography slots use the `Figure` component with
+clearly-marked, one-line-swappable placeholders (see the README). The
 social-share card (`public/og-default.svg`) is an on-brand placeholder — see
 the README for swapping in a PNG.
 

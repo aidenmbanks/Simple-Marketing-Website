@@ -26,7 +26,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     id: 'get-found',
     title: 'Get found',
-    intro: 'When people look for what you sell, we make sure they find you — not the shop down the street.',
+    intro: 'When people look for what you sell, we make sure they find you, not the shop down the street.',
     services: [
       {
         slug: 'seo',
@@ -50,14 +50,14 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         icon: 'target',
         blurb: 'Reach the right people on Google, Meta and LinkedIn.',
         detail:
-          'Ads put you in front of nearby customers the moment they’re deciding where to go. We plan, write, design and manage your campaigns on Google, Facebook, Instagram and LinkedIn, watch what works, and spend your budget where it earns its keep — no guesswork, no money down the drain.',
+          'Ads put you in front of nearby customers the moment they’re deciding where to go. We plan, write, design and manage your campaigns on Google, Facebook, Instagram and LinkedIn, watch what works, and spend your budget where it earns its keep. No guesswork, no budget down the drain.',
       },
     ],
   },
   {
     id: 'stay-connected',
     title: 'Stay connected',
-    intro: 'Turn first-time visitors into regulars who keep coming back — and tell their friends.',
+    intro: 'Turn first-time visitors into regulars who keep coming back, and tell their friends.',
     services: [
       {
         slug: 'social-media',
@@ -65,7 +65,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         icon: 'chat',
         blurb: 'A steady, on-brand presence without you lifting a finger.',
         detail:
-          'We plan, write, and post to your Instagram, Facebook and TikTok so your feed stays alive and looks like you. We handle the calendar, the captions and the replies. You get to stop staring at a blank "what do I post today?" screen — and your customers see a business that’s clearly open and thriving.',
+          'We plan, write, and post to your Instagram, Facebook and TikTok so your feed stays alive and looks like you. We handle the calendar, the captions and the replies. You get to stop staring at a blank "what do I post today?" screen. And your customers see a business that’s clearly open and thriving.',
       },
       {
         slug: 'email-marketing',
@@ -79,7 +79,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         slug: 'content-copywriting',
         title: 'Content & Copywriting',
         icon: 'pencil',
-        blurb: 'Words and posts that sound like you — written for you.',
+        blurb: 'Words and posts that sound like you, written for you.',
         detail:
           'Good marketing needs words: website pages, social captions, menu descriptions, blog posts that help you get found. We write all of it in your voice, so it sounds warm and human, not corporate. You approve; we publish. No more wrestling with a blinking cursor at 11pm.',
       },
@@ -96,7 +96,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         icon: 'layout',
         blurb: 'A fast, clean website that turns visitors into bookings.',
         detail:
-          'Your website is often the first impression — it should load fast, look great on a phone, and make it obvious how to order, book or visit. We design and build it, keep it simple to update, and make sure every page gently points people toward becoming a customer.',
+          'Your website is often the first impression, so it should load fast, look great on a phone, and make it obvious how to order, book or visit. We design and build it, keep it simple to update, and make sure every page gently points people toward becoming a customer.',
       },
       {
         slug: 'branding',

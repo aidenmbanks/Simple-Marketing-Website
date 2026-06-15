@@ -163,6 +163,12 @@
     background-color: var(--color-peach);
   }
 
+  /* Soft dot texture — a calm paper feel behind feature areas. */
+  .dot-grid {
+    background-image: radial-gradient(var(--color-line) 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+  }
+
   /* Eyebrow label above headings. */
   .eyebrow {
     display: inline-block;

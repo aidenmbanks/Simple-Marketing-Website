@@ -1,0 +1,77 @@
+---
+/**
+ * Hand-built storefront illustration — a cozy local shop/café, used as the
+ * hero centrepiece. Flat shapes in the brand palette, consistent line weight.
+ * Self-contained (colours hard-coded) so it renders anywhere. Decorative.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 480 440"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Illustration of a friendly local storefront"
+>
+  <!-- backdrop -->
+  <circle cx="240" cy="210" r="200" fill="#E4EEEA" />
+  <circle cx="392" cy="92" r="30" fill="#F4E3D6" />
+  <path d="M70 70c0 0 14-10 28 0" stroke="#B5512C" stroke-width="3" stroke-linecap="round" />
+  <path d="M58 92c0 0 18-12 36 0" stroke="#B5512C" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+
+  <!-- ground -->
+  <line x1="40" y1="382" x2="440" y2="382" stroke="#2A2622" stroke-width="3" stroke-linecap="round" />
+
+  <!-- building -->
+  <rect x="108" y="150" width="264" height="232" rx="10" fill="#FFFFFF" stroke="#2A2622" stroke-width="3" />
+
+  <!-- awning -->
+  <path d="M96 150h288l-12 44H108z" fill="#FBF8F3" stroke="#2A2622" stroke-width="3" stroke-linejoin="round" />
+  <path d="M126 150l-8 44h36l6-44z" fill="#B5512C" />
+  <path d="M198 150l-3 44h36l3-44z" fill="#B5512C" />
+  <path d="M270 150l3 44h36l-3-44z" fill="#B5512C" />
+  <path d="M342 150l8 44h-36l-6-44z" fill="#B5512C" />
+  <!-- scalloped valance (12 bumps across the 264px awning) -->
+  <path d="M108 194 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0 q11 13 22 0"
+    fill="#FBF8F3" stroke="#2A2622" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- sign -->
+  <rect x="170" y="128" width="140" height="26" rx="6" fill="#3C7A6F" stroke="#2A2622" stroke-width="3" />
+  <text x="240" y="146" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#FFFFFF">Local &amp; Loved</text>
+
+  <!-- window -->
+  <rect x="130" y="228" width="130" height="118" rx="6" fill="#F4E3D6" stroke="#2A2622" stroke-width="3" />
+  <line x1="195" y1="228" x2="195" y2="346" stroke="#2A2622" stroke-width="3" />
+  <line x1="130" y1="287" x2="260" y2="287" stroke="#2A2622" stroke-width="3" />
+  <!-- window display: little cups / cake -->
+  <circle cx="162" cy="266" r="10" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.4" />
+  <path d="M172 262c6 0 6 8 0 8" stroke="#2A2622" stroke-width="2.4" />
+  <path d="M148 314h28l-3 18h-22z" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M212 312h28v20h-28z" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.4" />
+  <path d="M212 312q14-12 28 0" fill="#B5512C" stroke="#2A2622" stroke-width="2.4" />
+
+  <!-- door -->
+  <rect x="286" y="250" width="66" height="132" rx="6" fill="#B5512C" stroke="#2A2622" stroke-width="3" />
+  <rect x="298" y="262" width="42" height="40" rx="4" fill="#F4E3D6" stroke="#2A2622" stroke-width="2.4" />
+  <circle cx="338" cy="324" r="4" fill="#2A2622" />
+  <!-- open sign on door -->
+  <rect x="300" y="316" width="38" height="16" rx="4" fill="#FFFFFF" stroke="#2A2622" stroke-width="2.2" />
+  <text x="319" y="328" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#3C7A6F">OPEN</text>
+
+  <!-- potted plant -->
+  <path d="M392 382c-18 0-26-22-12-34 8 14 18 8 22 0 8 12 4 34-10 34z" fill="#3C7A6F" />
+  <path d="M392 348v34" stroke="#2A2622" stroke-width="2.4" />
+  <path d="M380 360h24l-4 22h-16z" fill="#B5512C" stroke="#2A2622" stroke-width="2.6" stroke-linejoin="round" />
+
+  <!-- chalkboard sign -->
+  <rect x="58" y="318" width="50" height="50" rx="6" fill="#2A2622" />
+  <path d="M64 364l-6 18M102 364l6 18" stroke="#2A2622" stroke-width="3" stroke-linecap="round" />
+  <line x1="68" y1="332" x2="98" y2="332" stroke="#F4E3D6" stroke-width="2.4" stroke-linecap="round" />
+  <line x1="68" y1="342" x2="92" y2="342" stroke="#FBF8F3" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+  <line x1="68" y1="352" x2="96" y2="352" stroke="#FBF8F3" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+</svg>
